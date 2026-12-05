@@ -1,0 +1,32 @@
+/* Cancellation Analytics */
+.ca-tip-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ca-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 16px 20px 0; }
+.ca-min { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgb(var(--ink-2)); }
+.ca-select { height: 32px; padding: 0 8px; font-size: 13px; color: rgb(var(--ink)); border: 1px solid rgb(var(--line)); border-radius: 8px; background: rgb(var(--surface-2)); }
+.ca-select:focus { outline: none; border-color: rgb(var(--accent) / .6); }
+.ca-summary { padding: 16px 20px 4px; font-size: 13px; color: rgb(var(--ink-2)); }
+.ca-summary strong { color: rgb(var(--ink)); font-weight: 600; }
+.ca-none { padding: 40px 20px; text-align: center; font-size: 14px; color: rgb(var(--ink-3)); }
+.ca-skel { display: grid; gap: 12px; padding: 20px; }
+.ca-skel-row { height: 44px; width: 100%; }
+.ca-table { min-width: 820px; margin-top: 8px; font-size: 13px; }
+.ca-table thead { font-size: 12px; color: rgb(var(--ink-3)); border-top: 1px solid rgb(var(--line) / .7); }
+.ca-table th { padding: 8px; }
+.ca-table td { padding: 10px 8px; vertical-align: top; }
+.ca-table th:first-child, .ca-table td:first-child { padding-left: 20px; }
+.ca-table th:last-child, .ca-table td:last-child { padding-right: 20px; }
+.ca-rank { width: 48px; }
+.ca-product { max-width: 300px; }
+.ca-pname { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.ca-pname:hover { color: rgb(var(--accent)); }
+.ca-code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: rgb(var(--ink-3)); }
+.ca-measure { width: 22%; }
+.ca-meter { display: flex; align-items: center; gap: 8px; }
+.ca-mval { flex: none; width: 74px; font-weight: 600; }
+.ca-bar { flex: 1; min-width: 32px; height: 6px; overflow: hidden; border-radius: 999px; background: rgb(var(--line) / .6); }
+.ca-bar > div { height: 100%; border-radius: 999px; background: rgb(var(--cancel)); }
+.ca-flag { margin-top: 4px; }
+.ca-rate { display: inline-flex; align-items: center; gap: 6px; }
+.ca-peak { white-space: nowrap; color: rgb(var(--ink-2)); }
+.ca-more { padding: 12px 20px; border-top: 1px solid rgb(var(--line) / .7); font-size: 13px; }
+.ca-table tbody tr td { border-top: 1px solid rgb(var(--line) / .5); }

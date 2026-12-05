@@ -1,0 +1,30 @@
+/* Country Analytics */
+.co-chart { padding: 12px 0 16px; }
+.co-chart .hbar { padding-top: 0; padding-bottom: 0; }
+.co-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0 20px 4px; font-size: 13px; color: rgb(var(--ink-2)); }
+.co-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.co-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.co-mix { display: grid; gap: 6px; padding: 8px 20px 0; }
+.co-mix-row { display: grid; grid-template-columns: 118px minmax(0, 1fr) 48px; align-items: center; gap: 10px; min-height: 24px; font-size: 12.5px; }
+.co-mix-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: rgb(var(--ink-2)); }
+.co-mix-track { height: 16px; }
+.co-mix-stack { display: flex; gap: 1.5px; height: 100%; min-width: 3px; }
+.co-mix-stack > div { min-width: 2px; }
+.co-mix-stack > div:first-child { border-radius: 0; }
+.co-mix-stack > div:last-child { border-radius: 0 4px 4px 0; }
+.co-mix-val { text-align: right; color: rgb(var(--ink)); }
+.co-filter { display: flex; align-items: center; gap: 8px; width: 176px; height: 32px; padding: 0 10px; border: 1px solid rgb(var(--line)); border-radius: 8px; background: rgb(var(--surface-2)); color: rgb(var(--ink-3)); }
+.co-filter:focus-within { border-color: rgb(var(--accent) / .6); }
+.co-filter input { width: 100%; border: 0; background: transparent; font-size: 13px; color: rgb(var(--ink)); outline: none; }
+.co-filter input::placeholder { color: rgb(var(--ink-3)); }
+.co-table-wrap { margin-top: 16px; }
+.co-table { min-width: 1000px; font-size: 13px; }
+.co-table thead { font-size: 12px; color: rgb(var(--ink-3)); border-top: 1px solid rgb(var(--line) / .7); }
+.co-table th, .co-table td { padding: 10px 12px; }
+.co-table th:first-child, .co-table td:first-child { padding-left: 20px; }
+.co-table th:last-child, .co-table td:last-child { padding-right: 20px; }
+.co-none { padding: 32px 20px !important; text-align: center; color: rgb(var(--ink-3)); }
+.co-notes { padding: 20px; }
+.co-notes ul { display: grid; gap: 10px 40px; margin-top: 12px; font-size: 13px; line-height: 1.6; color: rgb(var(--ink-2)); }
+@media (min-width: 768px) { .co-notes ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .co-mix-row { grid-template-columns: 96px minmax(0, 1fr) 40px; } }

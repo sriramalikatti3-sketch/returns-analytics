@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.git
+*.zip
+.venv
+frontend
+node_modules

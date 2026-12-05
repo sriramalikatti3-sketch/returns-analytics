@@ -1,0 +1,23 @@
+app = "returns-analytics"        # must be globally unique: change it
+primary_region = "sin"           # sin = Singapore; pick the region nearest you (fly platform regions)
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"    # stops when idle; the first visit then waits ~1 minute
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/api/overview"
+    interval = "30s"
+    timeout = "10s"
+    grace_period = "120s"        # the API needs ~30-60 s to load the data
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
