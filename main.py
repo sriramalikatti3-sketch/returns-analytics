@@ -11,6 +11,7 @@ from analytics import (
     customer_analysis_with_ml
 )
 from insights import router as insights_router, match_info, norm_code
+from investigations import router as investigations_router
 
 app = FastAPI(
     title="Product Return and Cancellation Pattern Analysis",
@@ -29,6 +30,7 @@ app.add_middleware(
 
 # New read-only portfolio endpoints (overview, ...). Existing routes are unchanged.
 app.include_router(insights_router)
+app.include_router(investigations_router)
 
 # Convert Pandas and NumPy values into JSON-safe values
 def make_json_safe(value):

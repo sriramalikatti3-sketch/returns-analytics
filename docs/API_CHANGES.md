@@ -40,3 +40,20 @@ Non-product codes (postage, discounts, manual entries, fees, gift vouchers: anyt
 ## Optional MySQL source (`db.py`)
 * Set `DB_URL` (e.g. `mysql+pymysql://USER:PASSWORD@HOST:3306/retail`) to read every table from MySQL instead of the CSV files; leave it unset to keep reading CSVs exactly as before. Table name = CSV file name. Fill the database once with `python load_to_mysql.py`. API responses are identical in both modes, except that `InvoiceNo` in `/api/customer/{id}` history is a string in MySQL mode (numeric in CSV mode, because pandas infers a mixed type for that column).
 * Fix: `/api/countries` invoice counts now compare invoice numbers as text. Reading the CSV let pandas treat some numbers as integers and others as text, which double-counted 2 UK sales invoices (18,786 → 18,784).
+
+
+## Investigation records (CRUD) - `investigations.py`
+
+New, additive router. It does not touch model results or any existing endpoint.
+
+Table `anomaly_investigations` (auto-created): `anomaly_id` (PK, auto), `customer_id`, `detection_date`, `status` (OPEN / UNDER_REVIEW / RESOLVED), `notes`, `updated_at`.
+Storage: MySQL when `DB_URL` is set, otherwise a local SQLite file `investigations.db`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/investigations?q=&status=&limit=&offset=` | list / search |
+| POST | `/api/investigations` `{customer_id, notes?}` | add (409 if an unresolved record exists; 404 if customer unknown) |
+| PATCH | `/api/investigations/{id}` `{status?, notes?}` | update |
+| DELETE | `/api/investigations/{id}` | delete |
+
+Check in MySQL: `SELECT * FROM anomaly_investigations ORDER BY anomaly_id DESC;`
