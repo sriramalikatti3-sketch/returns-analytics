@@ -1,4 +1,4 @@
-"""Run everything with one command (backend API + the plain HTML/CSS/JS frontend in ./web):
+"""Run everything with one command (backend API + the HTML/CSS/JS frontend: frontend/dist, or ./web):
 
     uvicorn serve:app --port 8000        then open http://localhost:8000
 """
@@ -6,7 +6,10 @@ import os
 from fastapi.responses import FileResponse, JSONResponse
 from main import app
 
-WEB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+HERE = os.path.dirname(os.path.abspath(__file__))
+# Use the built Vite frontend (frontend/dist) when it exists, otherwise the plain ./web copy.
+_dist = os.path.join(HERE, "frontend", "dist")
+WEB = _dist if os.path.isfile(os.path.join(_dist, "index.html")) else os.path.join(HERE, "web")
 
 # The backend's own "/" status message would shadow the site root; the root serves the app instead.
 app.router.routes[:] = [r for r in app.router.routes if getattr(r, "path", None) != "/"]
