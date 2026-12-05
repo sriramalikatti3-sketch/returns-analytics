@@ -1,0 +1,27 @@
+/* Investigations page */
+.iv-form { padding: 4px 0 0; }
+.iv-form .input { max-width: 320px; flex: 1 1 220px; height: 40px; }
+.iv-form .btn.primary, .iv-summary .btn.primary { height: 40px; }
+.iv-result { margin-top: 16px; }
+.iv-hint { font-size: 13.5px; }
+.iv-error { font-size: 13.5px; color: rgb(var(--cancel)); }
+.iv-sk { height: 96px; }
+.iv-sk-table { height: 200px; margin: 20px; }
+.iv-summary { padding: 16px; border: 1px solid rgb(var(--line)); border-radius: 12px; background: rgb(var(--surface-2)); }
+.iv-pills { margin-top: 8px; gap: 8px; }
+.iv-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.iv-facts dt { font-size: 12.5px; color: rgb(var(--ink-3)); }
+.iv-facts dd { margin-top: 2px; font-size: 17px; font-weight: 600; letter-spacing: -.02em; }
+@media (min-width: 768px) { .iv-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.iv-filters { padding: 16px 20px; }
+.iv-search { flex: 1 1 260px; max-width: 360px; }
+.iv-table { min-width: 860px; }
+.iv-table td { vertical-align: middle; }
+.iv-date { white-space: nowrap; color: rgb(var(--ink-2)); }
+.iv-notes { min-width: 260px; }
+.iv-select { min-width: 140px; }
+.iv-actions { white-space: nowrap; }
+.iv-actions .btn + .btn { margin-left: 8px; }
+.iv-save { padding: 6px 14px; font-size: 13px; }
+.iv-del:hover { color: rgb(var(--cancel)); border-color: rgb(var(--cancel) / .5); }
+.iv-store { padding: 12px 20px; border-top: 1px solid rgb(var(--line)); }
