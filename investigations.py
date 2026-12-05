@@ -7,6 +7,7 @@ also works on a laptop with no database server.
 These records are business notes about customers. They never change the model results or the transactions.
 """
 import os
+from urllib.parse import urlparse
 from datetime import datetime
 from typing import Literal, Optional
 
@@ -19,7 +20,8 @@ import analytics as A
 router = APIRouter(prefix="/api")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DB_URL = os.environ.get("DB_URL") or f"sqlite:///{os.path.join(HERE, 'investigations.db')}"
+# INVESTIGATIONS_DB_URL (records only) wins over DB_URL (data + records); with neither, a local SQLite file is used.
+DB_URL = os.environ.get("INVESTIGATIONS_DB_URL") or os.environ.get("DB_URL") or f"sqlite:///{os.path.join(HERE, 'investigations.db')}"
 BACKEND = "mysql" if DB_URL.startswith("mysql") else "sqlite"
 _engine = None
 metadata = MetaData()
@@ -36,10 +38,20 @@ STATUSES = ("OPEN", "UNDER_REVIEW", "RESOLVED")
 DEFAULT_NOTE = "Manually added by business user"
 
 
+def _mysql_args():
+    """Hosted MySQL (TiDB Cloud, Aiven...) needs TLS; local MySQL does not."""
+    kw = {"pool_pre_ping": True, "pool_recycle": 1800}
+    host = (urlparse(DB_URL).hostname or "").lower()
+    if host not in ("localhost", "127.0.0.1", "::1") and os.environ.get("INVESTIGATIONS_DB_SSL", "1") != "0":
+        import ssl
+        kw["connect_args"] = {"ssl": ssl.create_default_context()}
+    return kw
+
+
 def engine():
     global _engine
     if _engine is None:
-        kw = {"connect_args": {"check_same_thread": False}} if BACKEND == "sqlite" else {"pool_pre_ping": True}
+        kw = {"connect_args": {"check_same_thread": False}} if BACKEND == "sqlite" else _mysql_args()
         _engine = create_engine(DB_URL, **kw)
         metadata.create_all(_engine)
     return _engine
