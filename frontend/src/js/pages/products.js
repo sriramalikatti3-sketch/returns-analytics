@@ -2,6 +2,7 @@
 import { h, api, link, fmtInt, fmtPct } from "../core.js";
 import { card, cardHeader, emptyState, load, pill, skeleton } from "../ui.js";
 import { productSearch } from "../product-search.js";
+import { manualProducts } from "../manual-api.js";
 
 export function rateCell(item) {
   if (item.units_sold === 0) return h("span", { class: "faint" }, "No sales");
@@ -13,7 +14,9 @@ export default function page(ctx) {
   const body = h("div");
   if (q) pickList(body, q); else landing(body);
   return h("div", null,
-    h("h1", { class: "page-title" }, "Product Explorer"),
+    h("div", { class: "pr-titlerow" },
+      h("h1", { class: "page-title" }, "Product Explorer"),
+      link("/manual-products?add=1", { class: "btn primary" }, icon("plus", 15), "Add new product")),
     h("p", { class: "lede" }, "Look up a product by stock code or name to see its sales, cancellations, the customers involved and how unusual they are."),
     h("div", { class: "pr-searchwrap" }, productSearch({ initial: q, autoFocus: !q })),
     body);
@@ -34,9 +37,9 @@ function pickList(host, q) {
   load(host, () => api.suggest(q, 50), (d) => {
     if (d.total_matches === 1 || d.exact_code) { location.replace(`#/products/${encodeURIComponent(d.results[0].stock_code)}`); return h("div"); }
     if (d.total_matches === 0) {
-      return emptyState("searchX", `No product matches “${q}”`, "Check the spelling, or try a shorter part of the name or the first digits of the stock code.");
+      return addedMatches(q, emptyState("searchX", `No product matches “${q}”`, "Check the spelling, or try a shorter part of the name or the first digits of the stock code. To add a product that isn’t in the data, use Add new product."));
     }
-    return card({ class: "clip" },
+    const found = card({ class: "clip" },
       cardHeader(`${fmtInt(d.total_matches)} products match “${q}”`,
         d.total_matches > d.results.length ? `Showing the ${d.results.length} best matches, with the most units sold first within each match type.` : "Pick one to open its analysis.",
         link(`/products/group?q=${encodeURIComponent(q)}`, { class: "pr-group" }, h("span", { class: "pr-ic" }, iconLayers()), `Analyse all ${fmtInt(d.total_matches)} together`)),
@@ -46,7 +49,21 @@ function pickList(host, q) {
           h("td", null, link(`/products/${encodeURIComponent(r.stock_code)}`, { class: "pr-name" }, r.description), h("span", { class: "pr-mono" }, r.stock_code),
             r.kind === "non_product" ? h("span", { class: "pr-np" }, pill("neutral", "Not a product")) : null),
           h("td", { class: "r" }, fmtInt(r.units_sold)), h("td", { class: "r" }, fmtInt(r.cancelled_units)), h("td", { class: "r" }, rateCell(r))))))));
+    return h("div", { class: "stack" }, found, addedMatches(q, null));
   }, { skeleton: h("div", { class: "pr-sk" }, ...[0, 1, 2, 3].map(() => skeleton("pr-sk-row tall"))) });
+}
+
+/** Products added by hand that match the search. They have no sales, so they are listed apart from the data results. */
+function addedMatches(q, whenNone) {
+  const slot = h("div");
+  manualProducts.list(`q=${encodeURIComponent(q)}&limit=5`).then((m) => {
+    if (!m.results.length) { if (whenNone) slot.append(whenNone); return; }
+    slot.append(card({ class: "clip" },
+      cardHeader(`${m.total} added product${m.total === 1 ? "" : "s"} match “${q}”`, "Added manually. They haven’t been sold yet, so there are no sales or cancellations to analyse."),
+      h("ul", { class: "pr-top" }, ...m.results.map((r) => h("li", null, link(`/manual-products?q=${encodeURIComponent(r.stock_code)}`, { class: "pr-toprow" },
+        h("span", { class: "pr-topname" }, r.description, h("span", { class: "pr-mono" }, r.stock_code)), pill("neutral", "No sales yet")))))));
+  }).catch(() => { if (whenNone) slot.append(whenNone); });
+  return slot;
 }
 
 import { icon } from "../core.js";

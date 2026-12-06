@@ -1,0 +1,17 @@
+/* Added products page (reuses .mc-* and .iv-* styles) */
+.mp-form { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 900px) {
+  .mp-form { grid-template-columns: 150px 1.4fr 120px 1fr; align-items: end; }
+  .mp-notes { grid-column: 1 / 4; }
+  .mp-submit { grid-column: 4; }
+}
+.mp-table { min-width: 900px; }
+.mp-table .mc-name { min-width: 150px; }
+.mp-table .mc-notes { min-width: 130px; }
+.mp-table .iv-actions .btn { padding: 6px 12px; font-size: 13px; }
+.mp-table td { vertical-align: middle; }
+.mp-code { font-family: var(--font-mono, ui-monospace, monospace); font-size: 13px; white-space: nowrap; }
+.mp-pricecell { width: 110px; }
+.mp-price { text-align: right; }
+.mp-cat { min-width: 130px; }
+.pr-titlerow { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .pr-titlerow .btn { margin-top: 2px; }

@@ -13,6 +13,7 @@ from analytics import (
 from insights import router as insights_router, match_info, norm_code
 from investigations import router as investigations_router
 from manual_customers import router as manual_customers_router
+from manual_products import router as manual_products_router
 
 app = FastAPI(
     title="Product Return and Cancellation Pattern Analysis",
@@ -33,6 +34,7 @@ app.add_middleware(
 app.include_router(insights_router)
 app.include_router(investigations_router)
 app.include_router(manual_customers_router)
+app.include_router(manual_products_router)
 
 # Convert Pandas and NumPy values into JSON-safe values
 def make_json_safe(value):

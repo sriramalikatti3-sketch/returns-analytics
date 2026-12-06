@@ -5,6 +5,7 @@ export const NAV = [
   { title: "Explore", items: [
     { to: "/", label: "Overview", icon: "dashboard", hint: "Portfolio KPIs and monthly trend" },
     { to: "/products", label: "Product Explorer", icon: "package", hint: "Look up a product by code or name" },
+    { to: "/manual-products", label: "Added products", icon: "package", hint: "Add products by code and description, saved to the database" },
     { to: "/customers", label: "Customer Explorer", icon: "user", hint: "Look up a customer by ID" },
   ] },
   { title: "Analyse", items: [

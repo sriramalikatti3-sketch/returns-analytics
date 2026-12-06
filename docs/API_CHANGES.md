@@ -73,3 +73,18 @@ Table `manual_customers`: `customer_id` (PK, typed by the user), `name`, `notes`
 | POST | `/api/manual-customers/{id}/investigate` | add to the investigation list (OPEN; 409 if already listed) |
 
 Check in MySQL: `SELECT * FROM manual_customers ORDER BY created_at DESC;`
+
+## Added products - `manual_products.py`
+
+New, additive router (one `include_router` line in `main.py`). Stores products that are not in the transaction data. It never touches the transaction data, product features or model results. Same database as the investigation records (`INVESTIGATIONS_DB_URL`, else `DB_URL`, else local SQLite).
+
+Table `manual_products`: `stock_code` (PK, upper-cased), `description`, `unit_price` (optional), `category`, `notes`, `created_at`, `updated_at`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/manual-products?q=&limit=&offset=` | list / search by code, description, category, notes |
+| POST | `/api/manual-products` | add (409 if the code is in the transaction data or already added) |
+| PATCH | `/api/manual-products/{code}` | update description, price, category, notes |
+| DELETE | `/api/manual-products/{code}` | delete |
+
+Check in MySQL: `SELECT * FROM manual_products ORDER BY created_at DESC;`

@@ -11,4 +11,5 @@ import "./css/segments.css";
 import "./css/anomalies.css";
 import "./css/investigations.css";
 import "./css/manual-customers.css";
+import "./css/manual-products.css";
 import "./js/app.js";

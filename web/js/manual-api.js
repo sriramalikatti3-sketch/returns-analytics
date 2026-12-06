@@ -19,3 +19,10 @@ export const manualCustomers = {
   remove: (id, cascade = false) => call("DELETE", `/api/manual-customers/${id}${cascade ? "?cascade=true" : ""}`),
   investigate: (id) => call("POST", `/api/manual-customers/${id}/investigate`, {}),
 };
+
+export const manualProducts = {
+  list: (qs) => call("GET", `/api/manual-products?${qs}`),
+  add: (p) => call("POST", "/api/manual-products", p),
+  update: (code, changes) => call("PATCH", `/api/manual-products/${encodeURIComponent(code)}`, changes),
+  remove: (code) => call("DELETE", `/api/manual-products/${encodeURIComponent(code)}`),
+};
