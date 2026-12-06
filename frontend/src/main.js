@@ -10,4 +10,5 @@ import "./css/countries.css";
 import "./css/segments.css";
 import "./css/anomalies.css";
 import "./css/investigations.css";
+import "./css/manual-customers.css";
 import "./js/app.js";

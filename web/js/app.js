@@ -18,6 +18,7 @@ const ROUTES = [
   { re: /^\/segments$/, load: () => import("./pages/segments.js") },
   { re: /^\/anomalies$/, load: () => import("./pages/anomalies.js") },
   { re: /^\/investigations$/, load: () => import("./pages/investigations.js") },
+  { re: /^\/manual-customers$/, load: () => import("./pages/manual-customers.js") },
 ];
 
 const main = mountShell(document.getElementById("app"));

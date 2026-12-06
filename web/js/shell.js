@@ -15,6 +15,7 @@ export const NAV = [
     { to: "/segments", label: "Segments & Models", icon: "layers", hint: "K-Means segments and model quality" },
     { to: "/anomalies", label: "Anomaly Watchlist", icon: "shieldAlert", hint: "Customers flagged by Isolation Forest" },
     { to: "/investigations", label: "Investigations", icon: "clipboard", hint: "Add, update and close customer investigations" },
+    { to: "/manual-customers", label: "Manual customers", icon: "user", hint: "Add customers by ID and name, saved to the database" },
   ] },
 ];
 const ALL_NAV = NAV.flatMap((g) => g.items);

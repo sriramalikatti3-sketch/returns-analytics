@@ -57,3 +57,19 @@ Storage: MySQL when `DB_URL` is set, otherwise a local SQLite file `investigatio
 | DELETE | `/api/investigations/{id}` | delete |
 
 Check in MySQL: `SELECT * FROM anomaly_investigations ORDER BY anomaly_id DESC;`
+
+## Manual customers - `manual_customers.py`
+
+New, additive router (one `include_router` line in `main.py`). Stores customers that are not in the transaction data. It never touches the scored customers or model results. Same database as the investigation records (`INVESTIGATIONS_DB_URL`, else `DB_URL`, else local SQLite).
+
+Table `manual_customers`: `customer_id` (PK, typed by the user), `name`, `notes`, `created_at`, `updated_at`.
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/manual-customers?q=&limit=&offset=` | list / search by ID, name, notes; each row includes its latest investigation status |
+| POST | `/api/manual-customers` `{customer_id, name, notes?}` | add (409 if the ID is in the transaction data or already added) |
+| PATCH | `/api/manual-customers/{id}` `{name?, notes?}` | update |
+| DELETE | `/api/manual-customers/{id}?cascade=` | delete (409 if it has investigation records unless `cascade=true`, which deletes them too) |
+| POST | `/api/manual-customers/{id}/investigate` | add to the investigation list (OPEN; 409 if already listed) |
+
+Check in MySQL: `SELECT * FROM manual_customers ORDER BY created_at DESC;`

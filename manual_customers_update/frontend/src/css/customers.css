@@ -1,0 +1,60 @@
+/* Customer Explorer + detail */
+.cu-form { margin-top: 20px; max-width: 672px; }
+.cu-box { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 16px; border: 1px solid rgb(var(--line)); border-radius: 12px; background: rgb(var(--surface)); box-shadow: var(--shadow-card); color: rgb(var(--ink-3)); }
+.cu-box:focus-within { border-color: rgb(var(--accent) / .6); }
+.cu-box.bad { border-color: rgb(var(--cancel)); }
+.cu-input { flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; outline: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; color: rgb(var(--ink)); }
+.cu-input::placeholder { font-family: var(--font); color: rgb(var(--ink-3)); }
+.cu-go { padding: 6px 14px; border-radius: 8px; background: rgb(var(--accent)); color: #fff; font-size: 14px; font-weight: 500; }
+.cu-go:hover { opacity: .9; }
+.cu-err { margin-top: 8px; font-size: 13px; color: rgb(var(--cancel)); }
+.cu-start { margin-top: 24px; max-width: 672px; }
+.cu-list { margin-top: 12px; padding: 0 20px 12px; }
+.cu-list li + li { border-top: 1px solid rgb(var(--line) / .6); }
+.cu-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 0; font-size: 13.5px; }
+.cu-item:hover { color: rgb(var(--accent)); }
+.cu-item .muted { text-align: right; }
+.cu-id, .cu-mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+.cu-id { font-weight: 500; }
+.cu-sk { height: 36px; margin-bottom: 12px; }
+.cu-mono { letter-spacing: normal; }
+
+.cu-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cu-meta { margin-top: 8px; gap: 8px; }
+.cu-small { font-size: 13px; }
+.cu-notice { padding: 12px 16px; font-size: 13px; line-height: 1.6; color: rgb(var(--ink-2)); border: 1px solid rgb(var(--line)); border-radius: 12px; background: rgb(var(--accent-soft) / .6); }
+.cu-notice.plain { background: rgb(var(--surface)); }
+.cu-none { padding: 32px 20px; font-size: 14px; color: rgb(var(--ink-3)); }
+.cu-gauge-wrap { padding: 20px 20px 24px; }
+.cu-score { display: flex; align-items: baseline; gap: 12px; }
+.cu-score > span:first-child { font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -.03em; }
+.cu-gauge { position: relative; height: 10px; margin-top: 24px; }
+.cu-gauge > div { position: absolute; }
+.cu-g-left { inset: 0 auto 0 0; border-radius: 999px 0 0 999px; background: rgb(var(--line)); }
+.cu-g-right { top: 0; bottom: 0; right: 0; border-radius: 0 999px 999px 0; background: rgb(var(--cancel-soft)); }
+.cu-g-zero { top: -6px; width: 1px; height: 20px; background: rgb(var(--ink-3)); }
+.cu-g-dot { top: 50%; width: 16px; height: 16px; transform: translate(-50%, -50%); border-radius: 50%; border: 2px solid rgb(var(--surface)); box-shadow: 0 1px 3px rgb(0 0 0 / .3); }
+.cu-g-labels { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px; color: rgb(var(--ink-3)); }
+.cu-cmp { margin-top: 16px; }
+.cu-cmp td { padding: 12px 8px; }
+.cu-cmp th:first-child, .cu-cmp td:first-child { padding-left: 20px; }
+.cu-cmp th:last-child, .cu-cmp td:last-child { padding-right: 20px; }
+.cu-fp { margin-top: 8px; padding: 0 20px 16px; }
+.cu-fp li { padding: 8px 0; }
+.cu-fp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; font-size: 13px; }
+.cu-fp-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.cu-fp-n { flex: none; }
+.cu-fp-bar { height: 6px; margin-top: 6px; overflow: hidden; border-radius: 999px; background: rgb(var(--line) / .6); }
+.cu-fp-bar > div { height: 100%; border-radius: 999px; background: rgb(var(--accent)); }
+.cu-filter { width: 144px; height: 32px; background: rgb(var(--surface-2)); font-size: 13px; padding: 0 10px; }
+.cu-tw { margin-top: 16px; }
+.cu-tbl { min-width: 640px; font-size: 13px; }
+.cu-tbl td { padding-top: 10px; padding-bottom: 10px; }
+.cu-tbl td.cu-mono { font-size: 12px; }
+.cu-nowrap { white-space: nowrap; }
+.cu-prod { max-width: 280px; }
+.cu-plink { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.cu-plink:hover { color: rgb(var(--accent)); }
+.cu-cancel { color: rgb(var(--cancel)); }
+.cu-nomatch { padding: 24px 20px !important; text-align: center; color: rgb(var(--ink-3)); }
+.cu-more { padding: 12px 20px; border-top: 1px solid rgb(var(--line) / .7); font-size: 13px; }
