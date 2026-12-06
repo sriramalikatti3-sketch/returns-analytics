@@ -2,6 +2,7 @@
 import { h, link, icon, clear, debounce, fmtInt } from "../core.js";
 import { card, cardHeader, errorState, emptyState, pill, pager, skeleton, toast, infoTip } from "../ui.js";
 import { manualCustomers } from "../manual-api.js";
+import { noPurchasesNotice } from "../no-purchases.js";
 
 const PAGE = 25;
 const LABEL = { OPEN: "Open", UNDER_REVIEW: "Under review", RESOLVED: "Resolved" };
@@ -9,6 +10,8 @@ const LABEL = { OPEN: "Open", UNDER_REVIEW: "Under review", RESOLVED: "Resolved"
 export default function manualCustomersPage(ctx) {
   let q = ctx.query.q || "", page = Math.max(0, Number(ctx.query.page) || 0);
   const tableHost = h("div");
+  const noticeHost = h("div");
+  const showNotice = (customer, record, created) => { clear(noticeHost).append(noPurchasesNotice({ customer, record, created, onDismiss: () => clear(noticeHost) })); };
 
   /* ---------------- add form ---------------- */
   const idIn = h("input", { class: "input", inputmode: "numeric", maxlength: 9, placeholder: "e.g. 900001", "aria-label": "New customer ID", autocomplete: "off" });
@@ -78,7 +81,7 @@ export default function manualCustomersPage(ctx) {
         ? pill(active ? "cancel" : "neutral", `${LABEL[r.investigation.status]} · #${r.investigation.anomaly_id}`)
         : h("span", { class: "faint" }, "Not listed");
       const save = h("button", { class: "btn primary iv-save", type: "button" }, "Save");
-      const probe = h("button", { class: "btn", type: "button", disabled: active, title: active ? "Already on the investigation list" : "Add to the investigation list" }, "Investigate");
+      const probe = h("button", { class: "btn", type: "button", title: "Investigate this customer" }, "Investigate");
       const del = h("button", { class: "btn iv-del", type: "button" }, "Delete");
 
       save.addEventListener("click", async () => {
@@ -90,8 +93,12 @@ export default function manualCustomersPage(ctx) {
       });
       probe.addEventListener("click", async () => {
         probe.disabled = true;
-        try { const x = await manualCustomers.investigate(r.customer_id); toast(`Customer ${r.customer_id} added to investigations (record #${x.anomaly_id}).`); loadList(); }
-        catch (e) { toast(e.message, "error"); probe.disabled = false; }
+        try {
+          if (active) { showNotice(r, r.investigation, false); }
+          else { const x = await manualCustomers.investigate(r.customer_id); showNotice(r, x, true); loadList(); }
+          noticeHost.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        } catch (e) { toast(e.message, "error"); }
+        finally { probe.disabled = false; }
       });
       del.addEventListener("click", async () => {
         const n = r.investigation_records;
@@ -129,6 +136,6 @@ export default function manualCustomersPage(ctx) {
   return h("div", { class: "stack" },
     h("div", null, h("h1", { class: "page-title" }, "Manual customers"),
       h("p", { class: "lede" }, "Add a customer that isn’t in the transaction data, with a name and notes. Every change is saved to the database. To look up a customer from the data, use the Customer Explorer.")),
-    adder, list,
+    adder, noticeHost, list,
     h("p", { class: "note" }, link("/investigations", { class: "link" }, "Open the investigation records →")));
 }

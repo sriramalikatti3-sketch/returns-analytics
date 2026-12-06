@@ -11,3 +11,10 @@
 .mc-table td { vertical-align: middle; }
 .mc-name { min-width: 150px; }
 .mc-notes { min-width: 170px; }
+.mc-notice { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid rgb(var(--line)); border-radius: 12px; background: rgb(var(--surface-2)); }
+.mc-notice-icon { color: rgb(var(--ink-3)); padding-top: 2px; }
+.mc-notice-body { flex: 1; min-width: 0; }
+.mc-notice-head { gap: 10px; flex-wrap: wrap; }
+.mc-notice-body p { margin-top: 8px; font-size: 14px; line-height: 1.5; }
+.mc-notice-x { padding: 6px; }
+.mc-add-inv { margin-top: 12px; }

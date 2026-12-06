@@ -1,7 +1,9 @@
 /* Investigations: look up a customer, add them to the investigation list, then search / update / delete records. */
-import { h, api, investigations, link, icon, clear, debounce, fmtInt, fmtMoney, fmtPct, highRiskSegment, segmentInfo } from "../core.js";
+import { h, api, ApiError, investigations, link, icon, clear, debounce, fmtInt, fmtMoney, fmtPct, highRiskSegment, segmentInfo } from "../core.js";
 import { card, cardHeader, errorState, emptyState, pill, segmented, pager, skeleton, toast, infoTip } from "../ui.js";
 import { addButton } from "../investigate.js";
+import { manualCustomers } from "../manual-api.js";
+import { noPurchasesNotice } from "../no-purchases.js";
 
 const PAGE = 25;
 const STATUS = [["OPEN", "Open"], ["UNDER_REVIEW", "Under review"], ["RESOLVED", "Resolved"]];
@@ -38,6 +40,26 @@ export default function investigationsPage(ctx) {
           fact("Cancellation invoices", fmtInt(d.Cancellation_Invoices)),
           fact("Cancellation rate", fmtPct(d.Cancellation_Rate_Percent)))));
     } catch (e) {
+      if (e instanceof ApiError && e.status === 404) {
+        try {  // not in the transaction data: maybe a manually added customer
+          const m = (await manualCustomers.list(`q=${id}&limit=20`)).results.find((r) => String(r.customer_id) === String(Number(id)));
+          if (m) {
+            const listed = m.investigation && m.investigation.status !== "RESOLVED" ? m.investigation : null;
+            const box = h("div", null, noPurchasesNotice({ customer: m, record: listed, created: false }));
+            if (!listed) {
+              const btn = h("button", { class: "btn primary mc-add-inv", type: "button" }, icon("plus", 15), "Add to investigations");
+              btn.addEventListener("click", async () => {
+                btn.disabled = true;
+                try { const x = await manualCustomers.investigate(m.customer_id); toast(`Customer ${m.customer_id} added to investigations (record #${x.anomaly_id}).`); btn.remove(); page = 0; loadRecords(); }
+                catch (e3) { toast(e3.message, "error"); btn.disabled = false; }
+              });
+              box.append(btn);
+            }
+            clear(resultHost).append(box);
+            return;
+          }
+        } catch (e2) { e = e2; }
+      }
       clear(resultHost).append(h("p", { class: "iv-error", role: "alert" }, e.message));
     }
   };
