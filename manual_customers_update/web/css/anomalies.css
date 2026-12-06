@@ -1,6 +1,0 @@
-/* Anomaly Watchlist */
-.an-controls { gap: 12px; }
-.an-field { width: 224px; }
-.an-count { margin-left: auto; font-size: 13px; color: rgb(var(--ink-2)); }
-.an-tbl { min-width: 820px; }
-@media (max-width: 520px) { .an-field { width: 100%; } .an-count { margin-left: 0; } }
